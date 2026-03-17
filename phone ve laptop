@@ -1,0 +1,118 @@
+using System;
+
+class Device
+{
+    public string Brand;
+    public string Model;
+    public double ScreenSize;
+    public int BatteryLevel;
+    public double Price;
+    public double SalePrice;
+    public double DiscountPercentage;
+    public int SaleCount;
+
+    // Satishdan elde olunan geliri hesablayir
+    public void CalculateProfit()
+    {
+        double discountedPrice = SalePrice - (SalePrice * DiscountPercentage / 100);
+        double profit = (discountedPrice - Price) * SaleCount;
+
+        if (profit >= 0)
+        {
+            Console.WriteLine("Gelir: " + profit);
+        }
+        else
+        {
+            Console.WriteLine("Ziyan: " + Math.Abs(profit));
+        }
+    }
+
+    // Batareya seviyyesini gosterir
+    public void DisplayBatteryLevel()
+    {
+        Console.WriteLine("Battery Level: " + BatteryLevel + "%");
+    }
+
+    // Esas melumatlari gosterir
+    public void DisplayDetails()
+    {
+        Console.WriteLine("Brand: " + Brand);
+        Console.WriteLine("Model: " + Model);
+        Console.WriteLine("Screen Size: " + ScreenSize + " inch");
+    }
+}
+
+// Phone class
+class Phone : Device
+{
+    public bool IsSmart;
+}
+
+// Laptop class
+class Laptop : Device
+{
+    public bool IsRGBKeyboard;
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Telefon obyektleri
+        Phone phone1 = new Phone();
+        phone1.Brand = "Apple";
+        phone1.Model = "iPhone 14";
+        phone1.ScreenSize = 6.1;
+        phone1.BatteryLevel = 80;
+        phone1.Price = 800;
+        phone1.SalePrice = 1000;
+        phone1.DiscountPercentage = 10;
+        phone1.SaleCount = 5;
+        phone1.IsSmart = true;
+
+        Phone phone2 = new Phone();
+        phone2.Brand = "Samsung";
+        phone2.Model = "Galaxy S22";
+        phone2.ScreenSize = 6.2;
+        phone2.BatteryLevel = 70;
+        phone2.Price = 700;
+        phone2.SalePrice = 900;
+        phone2.DiscountPercentage = 5;
+        phone2.SaleCount = 3;
+        phone2.IsSmart = true;
+
+        // Laptop obyektleri
+        Laptop laptop1 = new Laptop();
+        laptop1.Brand = "Asus";
+        laptop1.Model = "Vivabook";
+        laptop1.ScreenSize = 15.6;
+        laptop1.BatteryLevel = 90;
+        laptop1.Price = 1200;
+        laptop1.SalePrice = 1500;
+        laptop1.DiscountPercentage = 15;
+        laptop1.SaleCount = 2;
+        laptop1.IsRGBKeyboard = true;
+
+        Laptop laptop2 = new Laptop();
+        laptop2.Brand = "Acer";
+        laptop2.Model = "Aspire 3";
+        laptop2.ScreenSize = 13.4;
+        laptop2.BatteryLevel = 85;
+        laptop2.Price = 1000;
+        laptop2.SalePrice = 1100;
+        laptop2.DiscountPercentage = 5;
+        laptop2.SaleCount = 4;
+        laptop2.IsRGBKeyboard = false;
+
+  
+        phone1.DisplayDetails();
+        phone1.DisplayBatteryLevel();
+        phone1.CalculateProfit();
+
+        Console.WriteLine();
+
+        laptop1.DisplayDetails();
+        laptop1.DisplayBatteryLevel();
+        laptop1.CalculateProfit();
+    }
+}
